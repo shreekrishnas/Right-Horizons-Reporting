@@ -1,7 +1,7 @@
 /* ── Trilliant Design System — CSS Tokens ── */
 
 :root {
-  --text-primary: #1E1B4B;
+  --text-primary: #0D253D;
   --text-secondary: #475569;
   --text-muted: #9CA3AF;
   --text-on-accent: #FFFFFF;
@@ -14,9 +14,9 @@
   --border-subtle: rgba(0,0,0,0.06);
   --border-default: rgba(0,0,0,0.10);
   --border-input: #E5E7EB;
-  --accent-primary: #7C3AED;
-  --accent-primary-soft: rgba(124,58,237,0.08);
-  --accent-section: #7C3AED;
+  --accent-primary: #533AFD;
+  --accent-primary-soft: rgba(83,58,253,0.08);
+  --accent-section: #533AFD;
   --status-success: #10B981;
   --status-warning: #F59E0B;
   --status-danger: #DC2626;
@@ -38,6 +38,6 @@
   --border-subtle: rgba(255,255,255,0.08);
   --border-default: rgba(255,255,255,0.14);
   --border-input: rgba(255,255,255,0.16);
-  --accent-primary-soft: rgba(165,180,252,0.12);
-  --accent-section: #A5B4FC;
+  --accent-primary-soft: rgba(185,185,249,0.12);
+  --accent-section: #B9B9F9;
 }

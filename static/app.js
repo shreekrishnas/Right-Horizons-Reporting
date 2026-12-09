@@ -51,9 +51,9 @@ function shortDate(d) {
 }
 
 const CHART_COLORS = {
-    purple: '#7C3AED',
-    purpleLight: 'rgba(124, 58, 237, 0.08)',
-    purpleDark: '#6D28D9',
+    purple: '#533AFD',
+    purpleLight: 'rgba(83,58,253, 0.08)',
+    purpleDark: '#2E2B8C',
     blue: '#0EA5E9',
     blueLight: 'rgba(14, 165, 233, 0.08)',
     blueDark: '#0284C7',
@@ -64,9 +64,9 @@ const CHART_COLORS = {
     redLight: 'rgba(239, 68, 68, 0.08)',
     amber: '#F59E0B',
     amberLight: 'rgba(245, 158, 11, 0.08)',
-    pink: '#EC4899',
+    pink: '#EA2261',
     teal: '#14B8A6',
-    palette: ['#7C3AED', '#0EA5E9', '#10B981', '#F59E0B', '#EC4899', '#06B6D4', '#8B5CF6', '#F97316', '#14B8A6', '#EF4444']
+    palette: ['#533AFD', '#0EA5E9', '#EA2261', '#10B981', '#F59E0B', '#F96BEE', '#665EFD', '#F97316', '#14B8A6', '#EF4444']
 };
 
 // Return today's date string in IST (UTC+5:30)
@@ -149,19 +149,25 @@ function renderTable(id, headers, rows) {
 // ── Charts ──
 const charts = {};
 
+// Stripe-style chart type: Inter with tabular figures, muted slate labels
+if (window.Chart) {
+    Chart.defaults.font.family = "'Inter', 'SF Pro Display', system-ui, sans-serif";
+    Chart.defaults.color = '#64748d';
+}
+
 function getThemeColors() {
     const s = getComputedStyle(document.documentElement);
     return {
         text: s.getPropertyValue('--text').trim() || '#1a1a2e',
         muted: s.getPropertyValue('--text-muted').trim() || '#666',
         border: s.getPropertyValue('--border').trim() || '#e2e8f0',
-        accent: s.getPropertyValue('--accent').trim() || '#7C3AED',
+        accent: s.getPropertyValue('--accent').trim() || '#533AFD',
         surface: s.getPropertyValue('--surface').trim() || '#fff',
     };
 }
 
 function _hexToRgba(hex, alpha) {
-    if (!hex || typeof hex !== 'string') return `rgba(124,58,237,${alpha})`;
+    if (!hex || typeof hex !== 'string') return `rgba(83,58,253,${alpha})`;
     if (hex.startsWith('rgba')) return hex;
     if (hex.startsWith('rgb(')) return hex.replace('rgb(', 'rgba(').replace(')', `,${alpha})`);
     const h = hex.replace('#', '');
@@ -268,7 +274,7 @@ function makeChart(id, config) {
         backgroundColor: isDark ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.98)',
         titleColor: isDark ? '#F1F5F9' : '#0F172A',
         bodyColor: isDark ? '#CBD5E1' : '#475569',
-        borderColor: isDark ? 'rgba(124, 58, 237, 0.4)' : 'rgba(124, 58, 237, 0.15)',
+        borderColor: isDark ? 'rgba(83,58,253, 0.4)' : 'rgba(83,58,253, 0.15)',
         borderWidth: 1,
         cornerRadius: 12,
         padding: 12,
@@ -982,7 +988,7 @@ async function loadGA4Quality(qs) {
         makeChart('chart-ga4b-hourly', {
             type: 'bar',
             data: { labels: hp.map((_, i) => String(i).padStart(2, '0') + ':00'),
-                    datasets: [{ label: 'Sessions', data: hp, backgroundColor: '#7C3AED' }] },
+                    datasets: [{ label: 'Sessions', data: hp, backgroundColor: '#533AFD' }] },
             options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { font: { size: 9 } } } } }
         });
     }
@@ -990,7 +996,7 @@ async function loadGA4Quality(qs) {
 
 function renderDeviceChart(devices) {
     if (!devices || !devices.length) return;
-    const deviceColors = { desktop: '#7C3AED', mobile: '#0EA5E9', tablet: '#10B981' };
+    const deviceColors = { desktop: '#533AFD', mobile: '#0EA5E9', tablet: '#10B981' };
     const labels = devices.map(d => {
         const cat = (d.deviceCategory || 'unknown').toLowerCase();
         return cat.charAt(0).toUpperCase() + cat.slice(1);
@@ -1123,7 +1129,7 @@ async function loadMeta() {
             const totalImpressions = campaigns.reduce((s, c) => s + (parseInt(c.impressions) || 0), 0);
             overview.innerHTML = `
                 <div class="metrics-grid">
-                    <div class="metric-card"><div class="accent-strip" style="background:#7C3AED"></div><div class="metric-label">Total Spend</div><div class="metric-value">₹${formatNum(Math.round(totalSpend))}</div></div>
+                    <div class="metric-card"><div class="accent-strip" style="background:#533AFD"></div><div class="metric-label">Total Spend</div><div class="metric-value">₹${formatNum(Math.round(totalSpend))}</div></div>
                     <div class="metric-card"><div class="accent-strip" style="background:#0EA5E9"></div><div class="metric-label">Clicks</div><div class="metric-value">${formatNum(totalClicks)}</div></div>
                     <div class="metric-card"><div class="accent-strip" style="background:#10B981"></div><div class="metric-label">Impressions</div><div class="metric-value">${formatNum(totalImpressions)}</div></div>
                     <div class="metric-card"><div class="accent-strip" style="background:#F59E0B"></div><div class="metric-label">Campaigns</div><div class="metric-value">${campaigns.length}</div></div>
@@ -1165,7 +1171,7 @@ async function loadMetaFundStatus() {
         const statusText = statusMap[data.account_status] || ('Status ' + data.account_status);
         container.innerHTML = `
             <div class="metric-card"><div class="accent-strip" style="background:${balColor}"></div><div class="metric-label">Balance</div><div class="metric-value" style="color:${balColor}">₹${formatNum(Math.round(data.balance))}</div></div>
-            <div class="metric-card"><div class="accent-strip" style="background:#7C3AED"></div><div class="metric-label">Amount Spent</div><div class="metric-value">₹${formatNum(Math.round(data.amount_spent))}</div></div>
+            <div class="metric-card"><div class="accent-strip" style="background:#533AFD"></div><div class="metric-label">Amount Spent</div><div class="metric-value">₹${formatNum(Math.round(data.amount_spent))}</div></div>
             <div class="metric-card"><div class="accent-strip" style="background:#0EA5E9"></div><div class="metric-label">Spend Cap</div><div class="metric-value">${data.spend_cap ? '₹' + formatNum(Math.round(data.spend_cap)) : 'No Limit'}</div></div>
             <div class="metric-card"><div class="accent-strip" style="background:#F59E0B"></div><div class="metric-label">Account Status</div><div class="metric-value" style="font-size:0.95rem;">${statusText}</div></div>
         `;
@@ -1289,7 +1295,7 @@ function renderCalendarGrid(mStart, mEnd) {
         const hasPosts = fbPosts.length > 0 || igPosts.length > 0;
 
         const todayBorder = isToday ? 'border:2px solid var(--accent);' : 'border:1px solid var(--border-color);';
-        const activeBg = hasPosts ? 'background:var(--glass-bg-hover,rgba(124,58,237,0.06));' : 'background:var(--glass-bg);';
+        const activeBg = hasPosts ? 'background:var(--glass-bg-hover,rgba(83,58,253,0.06));' : 'background:var(--glass-bg);';
 
         html += `<div onclick="socialCalSelectDay('${dateStr}')"
             style="min-height:80px; border-radius:8px; ${todayBorder} ${activeBg}
@@ -1635,7 +1641,7 @@ async function generateSEO() {
         html += '<div class="glass-card-static" style="padding:1.5rem; margin-bottom:1rem;">';
         html += '<div class="table-title" style="margin-bottom:0.75rem;">Suggested Titles</div>';
         (seo.titles || []).forEach((t, i) => {
-            const badgeColors = {'SEO Optimized':['#7C3AED','SEO'],'Speaker & Brand':['#0EA5E9','BRAND'],'Curiosity':['#F59E0B','HOOK']};
+            const badgeColors = {'SEO Optimized':['#533AFD','SEO'],'Speaker & Brand':['#0EA5E9','BRAND'],'Curiosity':['#F59E0B','HOOK']};
             const bc = badgeColors[t.type] || ['#10B981', t.type || 'OTHER'];
             const badge = `<span style="background:${bc[0]}20;color:${bc[0]};padding:2px 8px;border-radius:9999px;font-size:0.7rem;font-weight:700;margin-right:0.5rem;">${bc[1]}</span>`;
             html += `<div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.75rem;background:var(--surface-input);border-radius:0.6rem;margin-bottom:0.5rem;">
@@ -1696,7 +1702,7 @@ async function uploadLinkedIn() {
         if (data.summary) {
             summaryEl.style.display = 'block';
             let metricsHtml = '';
-            const colors = ['#7C3AED', '#0EA5E9', '#10B981', '#F59E0B'];
+            const colors = ['#533AFD', '#0EA5E9', '#10B981', '#F59E0B'];
             let ci = 0;
             for (const [key, val] of Object.entries(data.summary)) {
                 if (key === 'total_rows') {
@@ -1908,7 +1914,7 @@ async function loadAdminCredentials() {
             { key: 'google', label: 'Google (GSC / GA4)', icon: '🔍', color: '#4285F4', fields: ['client_id', 'client_secret', 'refresh_token'] },
             { key: 'youtube', label: 'YouTube', icon: '▶', color: '#FF0000', fields: ['client_id', 'client_secret', 'refresh_token'] },
             { key: 'meta', label: 'Meta (Ads / Social)', icon: 'f', color: '#1877F2', fields: ['marketing_token', 'social_token', 'app_id', 'app_secret', 'page_id'] },
-            { key: 'openrouter', label: 'OpenRouter (AI)', icon: '⚡', color: '#7C3AED', fields: ['api_key'] },
+            { key: 'openrouter', label: 'OpenRouter (AI)', icon: '⚡', color: '#533AFD', fields: ['api_key'] },
         ];
 
         let html = '';
@@ -2012,12 +2018,12 @@ async function loadSERanking() {
         const kpiGrid = document.getElementById('ser-kpi-grid');
         if (kpiGrid && overviewEl) {
             const kpis = [
-                { label: 'Organic Keywords', value: formatNum(ov.keywords || ov.organic_keywords || 0), color: '#7C3AED' },
+                { label: 'Organic Keywords', value: formatNum(ov.keywords || ov.organic_keywords || 0), color: '#533AFD' },
                 { label: 'Organic Traffic', value: formatNum(ov.traffic || ov.organic_traffic || 0), color: '#0EA5E9' },
                 { label: 'Traffic Cost ($)', value: formatNum(ov.cost || ov.organic_cost || 0), color: '#10B981' },
                 { label: 'Domain Authority', value: auth.domain_inlink_rank || auth.inlink_rank || '—', color: '#F59E0B' },
                 { label: 'Backlinks', value: formatNum(blSum.total || blSum.backlinks || 0), color: '#EF4444' },
-                { label: 'Referring Domains', value: formatNum(blSum.ref_domains || blSum.referring_domains || 0), color: '#8B5CF6' },
+                { label: 'Referring Domains', value: formatNum(blSum.ref_domains || blSum.referring_domains || 0), color: '#665EFD' },
             ];
             kpiGrid.innerHTML = kpis.map(k => `
                 <div class="metric-card">
@@ -2061,7 +2067,7 @@ async function loadSERanking() {
                 ];
                 blKpis.innerHTML = bk.map(k => `
                     <div class="metric-card">
-                        <div class="accent-strip" style="background:#8B5CF6"></div>
+                        <div class="accent-strip" style="background:#665EFD"></div>
                         <div class="metric-label">${k.label}</div>
                         <div class="metric-value">${k.value}</div>
                     </div>`).join('');
@@ -2552,7 +2558,7 @@ function _ilMiniCardRich(title, type, desc, badges, insight, actions) {
             <div style="display:flex;gap:4px;flex-wrap:wrap">${badges}</div>
         </div>
         <h3>${esc(title)}</h3>
-        ${insight ? `<p style="font-style:italic;font-size:12px;color:var(--accent-section,#7C3AED);margin:4px 0 8px">${esc(insight)}</p>` : ''}
+        ${insight ? `<p style="font-style:italic;font-size:12px;color:var(--accent-section,#533AFD);margin:4px 0 8px">${esc(insight)}</p>` : ''}
         <p>${esc(desc)}</p>
         <div class="il-card-actions">${actions || ''}</div>
     </article>`;
@@ -2707,7 +2713,7 @@ async function generateILTrends() {
                     <h3 style="font-size:14px;margin:0 0 6px;font-weight:700;line-height:1.3">${esc(x.title || '')}</h3>
                     ${x.hook ? `<p style="font-size:12px;font-style:italic;font-weight:600;color:var(--text-primary);margin:0 0 6px;line-height:1.4">"${esc(x.hook)}"</p>` : ''}
                     <p style="font-size:12px;color:var(--text-muted);margin:0 0 6px;line-height:1.5">${esc(x.description || '')}</p>
-                    ${x.why_trending ? `<p style="font-size:11px;color:var(--accent-section,#7C3AED);margin:4px 0 8px;line-height:1.4"><strong>Why trending:</strong> ${esc(x.why_trending)}</p>` : ''}
+                    ${x.why_trending ? `<p style="font-size:11px;color:var(--accent-section,#533AFD);margin:4px 0 8px;line-height:1.4"><strong>Why trending:</strong> ${esc(x.why_trending)}</p>` : ''}
                     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
                         ${x.trend_source ? `<span class="il-badge il-badge-red">${esc(x.trend_source)}</span>` : ''}
                         ${x.timeliness ? `<span class="il-badge il-badge-green">${esc(x.timeliness)}</span>` : ''}
@@ -2773,7 +2779,7 @@ function renderValResult(r) {
     const color = score >= 80 ? '#10B981' : score >= 60 ? '#F59E0B' : '#ef4444';
     const ready = r.publish_ready;
     const entity = r.entity_detected || '';
-    const entityColors = { RH: '#7C3AED', PMS: '#0EA5E9', AIF: '#10B981' };
+    const entityColors = { RH: '#533AFD', PMS: '#0EA5E9', AIF: '#10B981' };
     const entityColor = entityColors[entity] || 'var(--text-muted)';
     let html = `<div class="glass-card-static" style="padding:1.5rem;">
         <div style="display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
@@ -2808,7 +2814,7 @@ function renderValResult(r) {
         { title: 'Strengths', items: r.strengths || [], color: '#10B981' },
         { title: 'Weaknesses', items: r.weaknesses || [], color: '#F59E0B' },
         { title: 'Recommendations', items: r.recommendations || [], color: '#0EA5E9' },
-        { title: 'Missing Info', items: r.missing_info || [], color: '#7C3AED' },
+        { title: 'Missing Info', items: r.missing_info || [], color: '#533AFD' },
     ];
     sections.forEach(s => {
         if (!s.items.length) return;

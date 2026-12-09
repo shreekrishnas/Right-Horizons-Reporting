@@ -414,7 +414,7 @@ function mbPeriodNote(res) {
 function mbDrawChart(cid, spec, res) {
     const src = spec.source;
     const dims = res.dimensions, mets = spec.metrics, rows = res.rows;
-    const pal = (typeof CHART_COLORS !== 'undefined' && CHART_COLORS.palette) || ['#7C3AED', '#0EA5E9', '#10B981', '#F59E0B', '#EC4899'];
+    const pal = (typeof CHART_COLORS !== 'undefined' && CHART_COLORS.palette) || ['#533AFD', '#0EA5E9', '#10B981', '#F59E0B', '#EC4899'];
     const scaleVal = (m, v) => { const f = mbField(src, m); return f && f.fmt === 'ratio' ? +(v * 100).toFixed(2) : +Number(v).toFixed(2); };
     const tick = m => v => { const f = mbField(src, m); return f && (f.fmt === 'ratio' || f.fmt === 'pct') ? v + '%' : Number(v).toLocaleString('en-IN'); };
     let labels, datasets;
